@@ -1,0 +1,24 @@
+@startuml   Gestion Bancaire
+left to right direction
+skinparam packageStyle rectangle
+' ===== ACTEURS =====
+actor Client
+'actor Caissier
+'actor "Système Bancaire" as SB
+' ===== Domaine Etude =====
+rectangle "Application Bancaire" {
+  usecase "Se connecter" as UC1
+  usecase "Consulter solde" as UC2
+  usecase "Effectuer virement" as UC3
+  usecase "Envoyer notification" as UC4
+}
+' ===== RELATIONS ACTEURS =====
+Client -->UC3
+Client -->UC2
+' ===== RELATIONS Use case =====
+  UC2 .> UC1 : «include»
+  UC3 .> UC1 : «include»
+
+  UC3 ..>UC4 :«extend»
+
+@enduml
